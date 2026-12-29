@@ -15,10 +15,10 @@ const Form = ({
     url: "",
   });
 
-  useEffect(() => {
+  useEffect(() => {    //component life cycle
     if (!updateUserData) return;
       setFormData(updateUserData);
-    
+     
   }, [updateUserData]);
 
   const handleChange = (e) => {
@@ -38,7 +38,7 @@ const Form = ({
         return arr;
       });
 
-      setUpdateUserData(null);
+      setUpdateUserData(null); 
       setEditIndex(null);
     }
     else {
@@ -100,8 +100,8 @@ const Form = ({
         />
 
         <button className="w-full p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition cursor-pointer">
-         {/* {editIndex === null && "Create User"}
-         {editIndex !== null && "Update User"} */}
+         {editIndex === null && "Create User"}
+         {editIndex !== null && "Update User"}
          Create
         </button>
       </form>

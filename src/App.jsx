@@ -22,7 +22,7 @@ function App() {
     localStorage.setItem("usersData",JSON.stringify(arr))
   };
 
-  const handleUpdate = (index) => {
+  const handleUpdate = (index) => {    
     setUpdateUserData(usersData[index]);
     setEditIndex(index);
   };
@@ -51,7 +51,7 @@ function App() {
               handleDelete={handleDelete}
               handleUpdate={handleUpdate}
             />
-          ))}
+          ))} 
         </div> 
 
       </div>      

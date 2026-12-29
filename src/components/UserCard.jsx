@@ -11,7 +11,7 @@ const UserCard = ({ user, handleDelete, index, handleUpdate }) => {
 
       <div className="p-5">
         <h2 className="text-xl font-bold text-black">
-          {user.name}
+          {user.name} 
         </h2>
 
         <p className="text-gray-500 mt-1 break-all">
