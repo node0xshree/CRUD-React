@@ -49,11 +49,7 @@ const Form = ({
 
     }
 
-    setFormData({
-      name: "",
-      email: "",
-      url: "",
-    });
+    resetForm();
   };
 
   return (
@@ -100,8 +96,7 @@ const Form = ({
         />
 
         <button className="w-full p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition cursor-pointer">
-         {editIndex === null && "Create User"}
-         {editIndex !== null && "Update User"}
+        {editIndex === null ? "Create User" : "Update User"}
          Create
         </button>
       </form>
