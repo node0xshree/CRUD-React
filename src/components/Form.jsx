@@ -25,6 +25,17 @@ const Form = ({
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
+  
+  const resetForm = () => {
+    setFormData({
+    name: "",
+    email: "",
+    url: "",
+  });
+
+  setUpdateUserData(null);
+  setEditIndex(null);
+};
 
  let handleSubmit = (e) => {
     e.preventDefault();
@@ -38,8 +49,8 @@ const Form = ({
         return arr;
       });
 
-      setUpdateUserData(null); 
-      setEditIndex(null);
+      // setUpdateUserData(null); 
+      // setEditIndex(null);
     }
     else {
       let arr = [...usersData, formData];  
@@ -47,6 +58,7 @@ const Form = ({
 
       localStorage.setItem("usersData", JSON.stringify(arr));
 
+      
     }
 
     resetForm();
@@ -97,7 +109,7 @@ const Form = ({
 
         <button className="w-full p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition cursor-pointer">
         {editIndex === null ? "Create User" : "Update User"}
-         Create
+        
         </button>
       </form>
     </div>

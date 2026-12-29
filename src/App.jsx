@@ -39,6 +39,8 @@ function App() {
           usersData ={usersData}
           updateUserData={updateUserData}
           editIndex={editIndex}
+          setEditIndex={setEditIndex}
+          setUpdateUserData={setUpdateUserData}
         />
       </div>  
      
