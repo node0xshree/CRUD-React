@@ -1,7 +1,14 @@
 
 import { useState, useEffect } from "react";
 
-const Form = ({ setUsersData, updateUserData, editIndex }) => {
+const Form = ({ 
+  setUsersData, 
+  usersData,
+  updateUserData, 
+  editIndex,
+   setEditIndex,
+  setUpdateUserData,
+ }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -9,9 +16,9 @@ const Form = ({ setUsersData, updateUserData, editIndex }) => {
   });
 
   useEffect(() => {
-    if (updateUserData) {
+    if (!updateUserData) return;
       setFormData(updateUserData);
-    }
+    
   }, [updateUserData]);
 
   const handleChange = (e) => {
@@ -19,17 +26,27 @@ const Form = ({ setUsersData, updateUserData, editIndex }) => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = (e) => {
+ let handleSubmit = (e) => {
     e.preventDefault();
 
     if (editIndex !== null) {
       setUsersData((prev) => {
-        const updatedUsers = [...prev];
-        updatedUsers[editIndex] = formData;
-        return updatedUsers;
+       let arr = prev.map((val,index)=>
+          index === editIndex ? formData : val
+      );
+        localStorage.setItem ("usersData",JSON.stringify(arr));
+        return arr;
       });
-    } else {
-      setUsersData((prev) => [...prev, formData]);
+
+      setUpdateUserData(null);
+      setEditIndex(null);
+    }
+    else {
+      let arr = [...usersData, formData];  
+      setUsersData(arr); //asynchronous-setUsersData
+
+      localStorage.setItem("usersData", JSON.stringify(arr));
+
     }
 
     setFormData({
@@ -83,8 +100,9 @@ const Form = ({ setUsersData, updateUserData, editIndex }) => {
         />
 
         <button className="w-full p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition cursor-pointer">
-         {editIndex === null && "Create User"}
-         {editIndex !== null && "Update User"}
+         {/* {editIndex === null && "Create User"}
+         {editIndex !== null && "Update User"} */}
+         Create
         </button>
       </form>
     </div>

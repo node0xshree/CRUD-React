@@ -4,19 +4,22 @@ import Form from "./components/Form";
 import UserCard from "./components/UserCard";
 
 function App() {
-  const [usersData, setUsersData] = useState([]);
+  const [usersData, setUsersData] = useState(
+    JSON.parse(localStorage.getItem("usersData")) || [],
+  );
   const [updateUserData, setUpdateUserData] = useState(null);
   const [editIndex, setEditIndex] = useState(null);
 
   const handleDelete = (index) => {
-    const newUsers = usersData.filter((_user, i) => {
+    const arr = usersData.filter((_user, i) => {
       if (i !== index) {
         return true;
       }
       return false;
     });
 
-    setUsersData(newUsers);
+    setUsersData(arr);
+    localStorage.setItem("usersData",JSON.stringify(arr))
   };
 
   const handleUpdate = (index) => {
@@ -27,16 +30,17 @@ function App() {
   return (
     <div className="min-h-screen bg-white p-6">
       <h2 className="text-2xl font-bold text-black mb-6 text-center">
-          🎄 Registered Users ({usersData.length})
+        👩‍💻 Registered Users ({usersData.length})
         </h2>
          <div className="max-w-6xl mx-auto">
         <div className="mt-16 max-w-xl">
         <Form
           setUsersData={setUsersData}
+          usersData ={usersData}
           updateUserData={updateUserData}
           editIndex={editIndex}
         />
-      </div>
+      </div>  
      
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {usersData.map((user, index) => (
